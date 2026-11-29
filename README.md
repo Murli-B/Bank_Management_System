@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏦 Bank Management System
+# 🏦 Murli Bank — Bank Management System
 
 ### A Complete Banking System in C Language — Last Year Project
 
@@ -8,26 +8,29 @@
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Mac-lightgrey?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Working-brightgreen?style=flat-square)
+![Bank](https://img.shields.io/badge/Bank-Murli%20Bank-orange?style=flat-square)
 
-**Made with ❤️ for BCA / B.Tech Last Year Project**
+**Made with ❤️ by Murli — Founder, Murli Bank**
 
 </div>
 
 ---
 
-## 📌 About This Project
+## 📌 About Murli Bank
 
-This is a **console-based Bank Management System** written in pure C language. I made this for my last year project to understand how real banking operations work — account opening, deposit, withdrawal, transfer, and how data is saved permanently using **File Handling**.
+**Murli Bank** is a complete console-based Bank Management System written in pure C language. I (Murli) made this for my last year project to understand how real banking operations work — account opening, deposit, withdrawal, transfer, and how data is saved permanently using **File Handling**.
 
 Earlier I was using only arrays and everything used to get lost when I closed the program. So in this project I added proper file handling with binary files (`accounts.dat` and `transactions.dat`), so all data stays safe even after closing the program. Next time you run it, all your old accounts will be there.
 
 The code is written in a very simple and easy-to-understand way. Every important part has comments so that anyone can read and understand it, especially during viva. I tried to make the UI colorful and clean using ANSI color codes so it doesn't look boring like normal console programs.
 
+**Special thing about Murli Bank:** All account numbers start from **985900** series. And yes — **Murli (Founder) has the highest balance in the bank**, as it should be! 😎
+
 ---
 
 ## ✨ Features
 
-- ✅ **Create New Account** — Savings / Current with auto-generated account number (1001, 1002...)
+- ✅ **Create New Account** — Savings / Current with auto-generated account number (985900, 985901...)
 - ✅ **Deposit Money** — Add cash to any account
 - ✅ **Withdraw Money** — With PIN verification for security
 - ✅ **Transfer Money** — Send money from one account to another
@@ -41,18 +44,19 @@ The code is written in a very simple and easy-to-understand way. Every important
 - ✅ **File Handling** — Data saved permanently in `.dat` files
 - ✅ **PIN Security** — 4-digit PIN for withdrawal & transfer
 - ✅ **Colorful UI** — Clean menu with colors, easy to use
+- ✅ **Demo Accounts** — Murli Bank comes with 4 ready accounts (Murli has highest balance!)
 
 ---
 
 ## 📸 Screenshots / Preview
 
-### 1. Main Menu
+### 1. Main Menu — Murli Bank
 ![Main Menu](screenshots/main-menu.png)
 
 ### 2. Create New Account
 ![Create Account](screenshots/create-account.png)
 
-### 3. Check Balance
+### 3. Check Balance — Murli (985900)
 ![Check Balance](screenshots/balance-check.png)
 
 ### 4. Transaction History (Mini Statement)
@@ -142,15 +146,16 @@ make clean  # to remove compiled file
 
 ## 📖 How to Use (Step by Step)
 
-When you run the program, you will see the main menu:
+When you run the program, you will see the Murli Bank main menu:
 
 ```
-======================================================
-           BANK MANAGEMENT SYSTEM
+======================================================================
+                 Murli BANK
+          Bank Management System
               (Last Year Project)
-======================================================
-  Welcome to City Bank! Your Trusted Banking Partner
-  Total Accounts in System : 0
+======================================================================
+  Welcome to Murli Bank! Founder: Murli
+  Total Accounts in System : 4
 ----------------------------------------------------------------------
   MAIN MENU
   1.  Create New Account
@@ -169,51 +174,74 @@ When you run the program, you will see the main menu:
   Enter your choice :
 ```
 
+### Demo Accounts (Ready to Use)
+
+Murli Bank comes with 4 demo accounts on first run. **PIN for all demo accounts is `1234`.**
+
+| Account No | Name | Type | Balance | Phone |
+|------------|------|------|---------|-------|
+| **985900** | **Murli (Founder)** | Savings | **Rs.98,59,000** ⭐ Highest | 9859000000 |
+| 985901 | Rahul Sharma | Savings | Rs.25,000 | 9876543210 |
+| 985902 | Priya Patel | Savings | Rs.18,000 | 8765432109 |
+| 985903 | Amit Kumar | Current | Rs.32,000 | 7654321098 |
+
+> Murli has the highest balance — Founder ka bank hai bhai! 😎
+
 ### Demo Walkthrough (Try This First)
 
-**1. Create an account (Option 1)**
+**1. Check Murli's balance (Option 5)**
 ```
-Enter Customer Name : Rahul Sharma
+Enter Account Number : 985900
+```
+✅ Shows Murli's details with balance Rs.98,59,000
+
+**2. Create a new account (Option 1)**
+```
+Enter Customer Name : Test User
 Select Account Type : 1 (Savings)
-Enter Mobile Number : 9876543210
-Enter Address : Nagpur, Maharashtra
-Set 4-Digit PIN : 1234
-Enter Initial Deposit : 5000
+Enter Mobile Number : 9998887776
+Enter Address : Test Address
+Set 4-Digit PIN : 4321
+Enter Initial Deposit : 10000
 ```
-✅ Account created! Your account number will be **1001**. Note it down.
+✅ Account created! Your account number will be **985904**. Note it down.
 
-**2. Deposit money (Option 2)**
+**3. Deposit money (Option 2)**
 ```
-Enter Account Number : 1001
-Enter Deposit Amount : 2000
+Enter Account Number : 985901
+Enter Deposit Amount : 5000
 ```
-✅ New balance = Rs.7000
+✅ Rahul's new balance = Rs.30,000
 
-**3. Withdraw money (Option 3)**
+**4. Withdraw money (Option 3)**
 ```
-Enter Account Number : 1001
+Enter Account Number : 985901
 Enter PIN : 1234
-Enter Amount : 1000
+Enter Amount : 5000
 ```
-✅ New balance = Rs.6000
+✅ New balance = Rs.25,000
 
-**4. Check balance (Option 5)**
+**5. Transfer money (Option 4)**
 ```
-Enter Account Number : 1001
+Enter Sender Account Number : 985900
+Enter Sender PIN : 1234
+Enter Receiver Account Number : 985901
+Enter Transfer Amount : 10000
 ```
-✅ Shows full details with balance Rs.6000
+✅ Murli → Rahul transfer done!
 
-**5. View transaction history (Option 10)**
+**6. View transaction history (Option 10)**
 ```
-Enter Account Number : 1001
+Enter Account Number : 985900
 ```
-✅ Shows all deposits, withdrawals with date & balance
+✅ Shows all deposits, withdrawals, transfers with date & balance
 
-**6. Exit (Option 12)**
+**7. Exit (Option 12)**
 ```
-All data saved successfully. Thank you!
+Thank you for using Murli Bank!
+All your data has been saved successfully.
 ```
-✅ Next time you run, account 1001 will still be there!
+✅ Next time you run, all accounts will still be there!
 
 ---
 
@@ -227,22 +255,23 @@ This was the most important part of my project. Let me explain simply:
   - `accounts.dat` — stores all account details (name, balance, PIN, etc.)
   - `transactions.dat` — stores all transaction history
 - Data is saved **after every operation**, so even if you close the program suddenly, your data is safe.
-- If files don't exist (first run), program starts with empty database. That's normal.
+- If files don't exist (first run), program creates **4 demo accounts automatically** including Murli's account (985900) with highest balance. That's normal.
 
 **Why binary file?** Because it's faster and more secure than text file. Data is stored in binary format, not readable directly — just like real banking software.
 
 ---
 
-## 🔑 Important Rules in This System
+## 🔑 Important Rules in Murli Bank
 
 | Rule | Reason |
 |------|--------|
+| Account numbers start from **985900** | Murli Bank series |
 | Minimum balance for Savings = **Rs.500** | Same as real banks |
 | PIN required for Withdrawal & Transfer | Security |
 | Account can be closed only if balance = **Rs.0** | Safety — withdraw all money first |
 | Interest rate = **4% per year** (Savings only) | Current account gets no interest |
 | Max accounts = **100** | Array size limit (can be increased) |
-| Account number starts from **1001** | Auto-generated |
+| **Murli has highest balance** | Founder ka bank hai! ⭐ |
 
 ---
 
@@ -270,6 +299,8 @@ If teacher asks in viva, these are the key concepts used:
 
 10. **Modular Programming** — Main function only controls menu, all logic is in separate functions.
 
+11. **Auto Account Number** — `generateAccountNumber()` finds max number and adds 1. Starts from 985900.
+
 ---
 
 ## 🔮 Future Scope (What Can Be Added)
@@ -290,25 +321,29 @@ If teacher asks in viva, these are the key concepts used:
 > This is just a warning from `clear` command in some Linux terminals. Program will still work fine. You can ignore it.
 
 **Q2. I deleted .dat files by mistake, all data gone?**
-> Yes, data is stored in those files. That's why don't delete them. If you want fresh start, then delete them intentionally.
+> Yes, data is stored in those files. That's why don't delete them. If you want fresh start, then delete them intentionally. Demo accounts will come back automatically.
 
 **Q3. Account number is not found?**
-> Check the number again. Account numbers start from 1001. Use Option 6 (View All Accounts) to see all numbers.
+> Check the number again. Account numbers start from 985900. Use Option 6 (View All Accounts) to see all numbers.
 
 **Q4. Cannot close account?**
 > Account can be closed only if balance is zero. Withdraw all money first using Option 3.
 
 **Q5. Wrong PIN error?**
-> PIN is set at account creation time. Default is 1234 if you enter invalid PIN. You can change PIN anytime using Option 8.
+> PIN for demo accounts is `1234`. For new accounts, PIN is set at creation time. You can change PIN anytime using Option 8.
 
 **Q6. How to reset everything?**
-> Delete `accounts.dat` and `transactions.dat` files, then run program again. It will start fresh.
+> Delete `accounts.dat` and `transactions.dat` files, then run program again. Murli Bank demo accounts will be created fresh.
+
+**Q7. Who has the highest balance?**
+> Murli (985900) with Rs.98,59,000 — Founder ka bank hai! ⭐
 
 ---
 
 ## 👨‍💻 Author
 
-**Murli-B**
+**Murli**
+- Founder, Murli Bank 🏦
 - BCA / B.Tech — Computer Science (Last Year)
 - GitHub: [Murli-B](https://github.com/Murli-B)
 
@@ -326,6 +361,6 @@ This project is open source under **MIT License**. You can use it for your colle
 
 **⭐ If this project helped you, please give it a star! ⭐**
 
-*Made with C, File Handling & lots of chai ☕*
+*Made with C, File Handling & lots of chai ☕ — Team Murli Bank*
 
 </div>

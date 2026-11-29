@@ -1,21 +1,24 @@
 /*
  * ============================================================
- *  BANK MANAGEMENT SYSTEM
+ *  Murli BANK - BANK MANAGEMENT SYSTEM
  * ============================================================
  *  Last Year Project - BCA / B.Tech (Computer Science)
  *
  *  This is a complete console based Bank Management System
- *  written in C language. It covers all basic banking
- *  operations like account creation, deposit, withdrawal,
- *  transfer, balance enquiry, transaction history etc.
+ *  for Murli Bank written in C language. It covers all basic
+ *  banking operations like account creation, deposit,
+ *  withdrawal, transfer, balance enquiry, transaction
+ *  history etc.
  *
  *  File Handling is used so that all data is saved in
  *  binary files (accounts.dat & transactions.dat) and
  *  it remains safe even after closing the program.
  *
- *  Author  : Murli-B
- *  Year    : 2025-26
- *  Language: C (C99)
+ *  Bank Name : Murli Bank
+ *  Founder   : Murli
+ *  Author    : Murli
+ *  Year      : 2025-26
+ *  Language  : C (C99)
  * ============================================================
  */
 
@@ -45,7 +48,7 @@
  * ------------------------------------------------------------ */
 #define MAX_ACCOUNTS      100   // maximum 100 accounts at a time
 #define MAX_TRANSACTIONS  1000  // maximum 1000 transactions
-#define START_ACC_NO      1001  // first account number will be 1001
+#define START_ACC_NO      985900  // first account number will be 985900 (Murli Bank series)
 #define MIN_BALANCE       500   // minimum balance for savings account
 #define INTEREST_RATE     4.0   // 4% per annum for savings account
 
@@ -148,9 +151,9 @@ int main() {
             case 11: calculateInterest();      break;
             case 12:
                 saveData();
-                printf(GREEN "\n  Thank you for using Bank Management System!\n" RESET);
+                printf(GREEN "\n  Thank you for using Murli Bank!\n" RESET);
                 printf(YELLOW "  All your data has been saved successfully.\n" RESET);
-                printf(CYAN "  Visit again... Have a nice day! :)\n\n" RESET);
+                printf(CYAN "  Visit again... Have a nice day! :) - Team Murli Bank\n\n" RESET);
                 return 0;
             default:
                 printf(RED "\n  Invalid choice! Please enter between 1 to 12.\n" RESET);
@@ -167,6 +170,9 @@ int main() {
  *  after program is closed. On next run, loadData() will
  *  read the same files and restore everything.
  * ============================================================ */
+
+// Forward declaration for demo accounts
+void createDemoAccounts();
 
 // Load accounts and transactions from file at program start
 void loadData() {
@@ -194,6 +200,66 @@ void loadData() {
     } else {
         trans_count = 0;
     }
+
+    // If this is first run (no data), create demo accounts for Murli Bank
+    // Murli (Founder) has the highest balance - as it should be!
+    if (account_count == 0) {
+        createDemoAccounts();
+        saveData();
+    }
+}
+
+/* ------------------------------------------------------------
+ *  DEMO ACCOUNTS FOR Murli BANK
+ *  On first run, these accounts are created automatically
+ *  so that user can test the system immediately.
+ *  Murli (Founder of Murli Bank) has the highest balance.
+ *  All account numbers start from 985900 series.
+ * ------------------------------------------------------------ */
+void createDemoAccounts() {
+    // --- Account 1: Murli (Founder - Highest Balance) ---
+    accounts[0].acc_no = 985900;
+    strcpy(accounts[0].name, "Murli");
+    strcpy(accounts[0].acc_type, "Savings");
+    accounts[0].balance = 9859000.00;  // Highest balance in Murli Bank
+    strcpy(accounts[0].phone, "9859000000");
+    strcpy(accounts[0].address, "Murli Bank HQ, Nagpur");
+    accounts[0].pin = 1234;
+
+    // --- Account 2: Rahul Sharma ---
+    accounts[1].acc_no = 985901;
+    strcpy(accounts[1].name, "Rahul Sharma");
+    strcpy(accounts[1].acc_type, "Savings");
+    accounts[1].balance = 25000.00;
+    strcpy(accounts[1].phone, "9876543210");
+    strcpy(accounts[1].address, "Nagpur, Maharashtra");
+    accounts[1].pin = 1234;
+
+    // --- Account 3: Priya Patel ---
+    accounts[2].acc_no = 985902;
+    strcpy(accounts[2].name, "Priya Patel");
+    strcpy(accounts[2].acc_type, "Savings");
+    accounts[2].balance = 18000.00;
+    strcpy(accounts[2].phone, "8765432109");
+    strcpy(accounts[2].address, "Wardha, Maharashtra");
+    accounts[2].pin = 1234;
+
+    // --- Account 4: Amit Kumar ---
+    accounts[3].acc_no = 985903;
+    strcpy(accounts[3].name, "Amit Kumar");
+    strcpy(accounts[3].acc_type, "Current");
+    accounts[3].balance = 32000.00;
+    strcpy(accounts[3].phone, "7654321098");
+    strcpy(accounts[3].address, "Balaghat, MP");
+    accounts[3].pin = 1234;
+
+    account_count = 4;
+
+    // Add opening transactions for demo accounts
+    addTransaction(985900, "Deposit", 9859000.00, 9859000.00, "Account Opening - Founder");
+    addTransaction(985901, "Deposit", 25000.00, 25000.00, "Account Opening");
+    addTransaction(985902, "Deposit", 18000.00, 18000.00, "Account Opening");
+    addTransaction(985903, "Deposit", 32000.00, 32000.00, "Account Opening");
 }
 
 // Save everything (called before exit)
@@ -240,7 +306,7 @@ int findAccount(int acc_no) {
     return -1;  // not found
 }
 
-// Generate next account number automatically (1001, 1002, 1003...)
+// Generate next account number automatically (985900, 985901, 985902...)
 int generateAccountNumber() {
     if (account_count == 0) return START_ACC_NO;
 
@@ -298,7 +364,7 @@ void printHeader(char *title) {
     clearScreen();
     printf(CYAN BOLD);
     printLine('=', 70);
-    printf("        BANK MANAGEMENT SYSTEM\n");
+    printf("           Murli BANK\n");
     printLine('=', 70);
     printf(RESET);
     printf(YELLOW BOLD "  %s\n" RESET, title);
@@ -319,15 +385,16 @@ void pressEnterToContinue() {
 void displayMenu() {
     clearScreen();
 
-    // Welcome banner
+    // Welcome banner - Murli Bank
     printf(CYAN BOLD);
     printLine('=', 70);
-    printf("           BANK MANAGEMENT SYSTEM\n");
+    printf("                 Murli BANK\n");
+    printf("          Bank Management System\n");
     printf("              (Last Year Project)\n");
     printLine('=', 70);
     printf(RESET);
 
-    printf(GREEN "  Welcome to City Bank! Your Trusted Banking Partner\n" RESET);
+    printf(GREEN "  Welcome to Murli Bank! Founder: Murli\n" RESET);
     printf(YELLOW "  Total Accounts in System : %d\n" RESET, account_count);
     printf(CYAN);
     printLine('-', 70);
