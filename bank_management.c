@@ -1,6 +1,6 @@
 /*
  * ============================================================
- *  Murli BANK - BANK MANAGEMENT SYSTEM
+ *  MURLI BANK - BANK MANAGEMENT SYSTEM
  * ============================================================
  *  Last Year Project - BCA / B.Tech (Computer Science)
  *
@@ -15,8 +15,8 @@
  *  it remains safe even after closing the program.
  *
  *  Bank Name : Murli Bank
- *  Founder   : Murli
- *  Author    : Murli
+ *  Founder   : Murli Bangre
+ *  Author    : Murli Bangre
  *  Year      : 2025-26
  *  Language  : C (C99)
  * ============================================================
@@ -210,16 +210,16 @@ void loadData() {
 }
 
 /* ------------------------------------------------------------
- *  DEMO ACCOUNTS FOR Murli BANK
+ *  DEMO ACCOUNTS FOR MURLI BANK
  *  On first run, these accounts are created automatically
  *  so that user can test the system immediately.
- *  Murli (Founder of Murli Bank) has the highest balance.
+ *  Murli Bangre (Founder of Murli Bank) has the highest balance.
  *  All account numbers start from 985900 series.
  * ------------------------------------------------------------ */
 void createDemoAccounts() {
-    // --- Account 1: Murli (Founder - Highest Balance) ---
+    // --- Account 1: Murli Bangre (Founder - Highest Balance) ---
     accounts[0].acc_no = 985900;
-    strcpy(accounts[0].name, "Murli");
+    strcpy(accounts[0].name, "Murli Bangre");
     strcpy(accounts[0].acc_type, "Savings");
     accounts[0].balance = 9859000.00;  // Highest balance in Murli Bank
     strcpy(accounts[0].phone, "9859000000");
@@ -349,7 +349,11 @@ void clearScreen() {
 #ifdef _WIN32
     system("cls");
 #else
-    system("clear");
+    if (getenv("TERM") != NULL) {
+        system("clear");
+    } else {
+        printf("\033[2J\033[H");
+    }
 #endif
 }
 
@@ -364,7 +368,7 @@ void printHeader(char *title) {
     clearScreen();
     printf(CYAN BOLD);
     printLine('=', 70);
-    printf("           Murli BANK\n");
+    printf("                             MURLI BANK\n");
     printLine('=', 70);
     printf(RESET);
     printf(YELLOW BOLD "  %s\n" RESET, title);
@@ -388,31 +392,25 @@ void displayMenu() {
     // Welcome banner - Murli Bank
     printf(CYAN BOLD);
     printLine('=', 70);
-    printf("                 Murli BANK\n");
-    printf("          Bank Management System\n");
-    printf("              (Last Year Project)\n");
+    printf("                             MURLI BANK\n");
+    printf("                       Bank Management System\n");
+    printf("                        (Last Year Project)\n");
     printLine('=', 70);
     printf(RESET);
 
-    printf(GREEN "  Welcome to Murli Bank! Founder: Murli\n" RESET);
+    printf(GREEN "  Welcome to Murli Bank! | Founder: Murli Bangre\n" RESET);
     printf(YELLOW "  Total Accounts in System : %d\n" RESET, account_count);
     printf(CYAN);
     printLine('-', 70);
     printf(RESET);
 
     printf(BOLD "  MAIN MENU\n" RESET);
-    printf("  1.  Create New Account\n");
-    printf("  2.  Deposit Money\n");
-    printf("  3.  Withdraw Money\n");
-    printf("  4.  Transfer Money\n");
-    printf("  5.  Check Balance\n");
-    printf("  6.  View All Accounts\n");
-    printf("  7.  Search Account\n");
-    printf("  8.  Update Account Details\n");
-    printf("  9.  Close / Delete Account\n");
-    printf("  10. Transaction History (Mini Statement)\n");
-    printf("  11. Calculate Interest\n");
-    printf("  12. Save & Exit\n");
+    printf("   1. Create New Account          7. Search Account\n");
+    printf("   2. Deposit Money               8. Update Account Details\n");
+    printf("   3. Withdraw Money              9. Close / Delete Account\n");
+    printf("   4. Transfer Money             10. Transaction History (Statement)\n");
+    printf("   5. Check Balance              11. Calculate Interest\n");
+    printf("   6. View All Accounts          12. Save & Exit\n");
 
     printf(CYAN);
     printLine('-', 70);
@@ -1044,7 +1042,7 @@ void showTransactionHistory() {
     printf(RESET);
 
     // Table header
-    printf(BOLD "  %-18s %-12s %-12s %-12s\n" RESET, "Date", "Type", "Amount", "Balance");
+    printf(BOLD "  %-22s %-11s %-15s %-15s\n" RESET, "Date & Time", "Type", "Amount", "Balance");
     printf(CYAN);
     printLine('-', 70);
     printf(RESET);
@@ -1053,11 +1051,14 @@ void showTransactionHistory() {
     // Show transactions in reverse order (latest first)
     for (int i = trans_count - 1; i >= 0; i--) {
         if (transactions[i].acc_no == acc_no) {
-            printf("  %-18s %-12s Rs.%-10.2f Rs.%.2f\n",
+            char amt_str[25], bal_str[25];
+            snprintf(amt_str, sizeof(amt_str), "Rs.%.2f", transactions[i].amount);
+            snprintf(bal_str, sizeof(bal_str), "Rs.%.2f", transactions[i].balance_after);
+            printf("  %-22s %-11s %-15s %-15s\n",
                    transactions[i].date,
                    transactions[i].type,
-                   transactions[i].amount,
-                   transactions[i].balance_after);
+                   amt_str,
+                   bal_str);
             found = 1;
         }
     }
