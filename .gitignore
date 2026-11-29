@@ -1,0 +1,22 @@
+# Compiled program
+bank_management
+bank_management.exe
+*.exe
+*.o
+*.obj
+
+# Data files - these are created at runtime
+# Uncomment below lines if you don't want to push your personal data
+# accounts.dat
+# transactions.dat
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
