@@ -1,5 +1,7 @@
 <div align="center">
 
+![Murli Bank Banner](screenshots/banner.png)
+
 # 🏦 Murli Bank — Bank Management System
 
 ### A Complete Banking System in C Language — Last Year Project
@@ -10,9 +12,28 @@
 ![Status](https://img.shields.io/badge/Status-Working-brightgreen?style=flat-square)
 ![Bank](https://img.shields.io/badge/Bank-Murli%20Bank-orange?style=flat-square)
 
-**Made with ❤️ by Murli — Founder, Murli Bank**
+**Made with ❤️ by Murli Bangre — Founder, Murli Bank**
 
 </div>
+
+---
+
+## 📑 Table of Contents
+
+- [📌 About Murli Bank](#-about-murli-bank)
+- [✨ Features](#-features)
+- [📸 Screenshots / Preview](#-screenshots--preview)
+- [🛠️ Tech Stack Used](#️-tech-stack-used)
+- [📁 Project Structure](#-project-structure)
+- [🚀 How to Compile & Run](#-how-to-compile--run)
+- [📖 How to Use (Step by Step)](#-how-to-use-step-by-step)
+- [💾 How File Handling Works](#-how-file-handling-works-here)
+- [🔑 Important Rules in Murli Bank](#-important-rules-in-murli-bank)
+- [🎓 Viva / Exam Points](#-viva--exam--important-points-to-remember)
+- [🔮 Future Scope](#-future-scope-what-can-be-added)
+- [❓ Common Problems & Solutions](#-common-problems--solutions)
+- [👨‍💻 Author](#-author)
+- [📄 License](#-license)
 
 ---
 
@@ -53,13 +74,16 @@ The code is written in a very simple and easy-to-understand way. Every important
 ### 1. Main Menu — Murli Bank
 ![Main Menu](screenshots/main-menu.png)
 
-### 2. Create New Account
-![Create Account](screenshots/create-account.png)
+### 2. All Accounts List — Murli Bangre (Highest Balance)
+![All Accounts](screenshots/all-accounts.png)
 
-### 3. Check Balance — Murli (985900)
+### 3. Check Balance — Murli Bangre (985900)
 ![Check Balance](screenshots/balance-check.png)
 
-### 4. Transaction History (Mini Statement)
+### 4. Create New Account
+![Create Account](screenshots/create-account.png)
+
+### 5. Transaction History (Mini Statement)
 ![Transaction History](screenshots/transaction-history.png)
 
 ---
@@ -85,11 +109,14 @@ Bank_Management_System/
 │
 ├── bank_management.c      <-- Main program (all code is here)
 ├── Makefile               <-- For easy compilation (optional)
-├── README.md              <-- This file
+├── README.md              <-- Project documentation
+├── LICENSE                <-- MIT License
 ├── .gitignore
 │
 ├── screenshots/
+│   ├── banner.png
 │   ├── main-menu.png
+│   ├── all-accounts.png
 │   ├── create-account.png
 │   ├── balance-check.png
 │   └── transaction-history.png
@@ -150,26 +177,20 @@ When you run the program, you will see the Murli Bank main menu:
 
 ```
 ======================================================================
-                 Murli BANK
-          Bank Management System
-              (Last Year Project)
+                             MURLI BANK
+                       Bank Management System
+                        (Last Year Project)
 ======================================================================
-  Welcome to Murli Bank! Founder: Murli
+  Welcome to Murli Bank! | Founder: Murli Bangre
   Total Accounts in System : 4
 ----------------------------------------------------------------------
   MAIN MENU
-  1.  Create New Account
-  2.  Deposit Money
-  3.  Withdraw Money
-  4.  Transfer Money
-  5.  Check Balance
-  6.  View All Accounts
-  7.  Search Account
-  8.  Update Account Details
-  9.  Close / Delete Account
-  10. Transaction History (Mini Statement)
-  11. Calculate Interest
-  12. Save & Exit
+   1. Create New Account          7. Search Account
+   2. Deposit Money               8. Update Account Details
+   3. Withdraw Money              9. Close / Delete Account
+   4. Transfer Money             10. Transaction History (Statement)
+   5. Check Balance              11. Calculate Interest
+   6. View All Accounts          12. Save & Exit
 ----------------------------------------------------------------------
   Enter your choice :
 ```
@@ -180,7 +201,7 @@ Murli Bank comes with 4 demo accounts on first run. **PIN for all demo accounts 
 
 | Account No | Name | Type | Balance | Phone |
 |------------|------|------|---------|-------|
-| **985900** | **Murli (Founder)** | Savings | **Rs.98,59,000** ⭐ Highest | 9859000000 |
+| **985900** | **Murli Bangre (Founder)** | Savings | **Rs.98,59,000** ⭐ Highest | 9859000000 |
 | 985901 | Rahul Sharma | Savings | Rs.25,000 | 9876543210 |
 | 985902 | Priya Patel | Savings | Rs.18,000 | 8765432109 |
 | 985903 | Amit Kumar | Current | Rs.32,000 | 7654321098 |
@@ -342,7 +363,7 @@ If teacher asks in viva, these are the key concepts used:
 
 ## 👨‍💻 Author
 
-**Murli**
+**Murli Bangre**
 - Founder, Murli Bank 🏦
 - BCA / B.Tech — Computer Science (Last Year)
 - GitHub: [Murli-B](https://github.com/Murli-B)
@@ -353,7 +374,7 @@ If teacher asks in viva, these are the key concepts used:
 
 ## 📄 License
 
-This project is open source under **MIT License**. You can use it for your college project, viva preparation, or learning.
+This project is open source under **MIT License** — see the [LICENSE](LICENSE) file for details. You can use it for your college project, viva preparation, or learning.
 
 ---
 
@@ -362,5 +383,11 @@ This project is open source under **MIT License**. You can use it for your colle
 **⭐ If this project helped you, please give it a star! ⭐**
 
 *Made with C, File Handling & lots of chai ☕ — Team Murli Bank*
+
+---
+
+### 🏦 Murli Bank — Apna Bank, Apni Pehchan
+
+*Account No. 985900 se shuru, bharosa hamesha ke liye.*
 
 </div>
